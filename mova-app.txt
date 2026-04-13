@@ -1,0 +1,104 @@
+import React from "react";
+import { motion } from "framer-motion";
+
+export default function MovaWebsite() {
+  return (
+    <div className="min-h-screen bg-white text-black">
+      {/* NAVBAR */}
+      <nav className="flex justify-between items-center px-10 py-6 max-w-7xl mx-auto">
+        <h1 className="font-bold text-xl">MOVA</h1>
+        <div className="flex gap-6 text-sm text-gray-600">
+          <span>Product</span>
+          <span>Features</span>
+          <span>Pricing</span>
+          <span>Contact</span>
+        </div>
+        <button className="bg-black text-white px-5 py-2 rounded-xl">Sign In</button>
+      </nav>
+
+      {/* HERO */}
+      <section className="text-center py-32 px-6">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-6xl md:text-7xl font-semibold leading-tight mb-6"
+        >
+          Simple. Powerful. MOVA.
+        </motion.h1>
+
+        <p className="text-gray-500 text-lg max-w-xl mx-auto mb-8">
+          Built for speed and simplicity. Experience next-generation productivity.
+        </p>
+
+        <div className="flex justify-center gap-4">
+          <button className="bg-black text-white px-8 py-4 rounded-2xl font-medium">
+            Get Started
+          </button>
+          <button className="border border-gray-300 px-8 py-4 rounded-2xl">
+            View Demo
+          </button>
+        </div>
+      </section>
+
+      {/* PRODUCT SHOWCASE */}
+      <section className="flex justify-center py-20">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          className="w-[320px] h-[640px] bg-gradient-to-b from-gray-100 to-gray-200 rounded-[40px] shadow-xl flex items-center justify-center"
+        >
+          <span className="text-gray-400">App Preview</span>
+        </motion.div>
+      </section>
+
+      {/* FEATURES */}
+      <section className="grid md:grid-cols-3 gap-8 px-10 py-24 max-w-6xl mx-auto">
+        {[
+          "Fast Performance",
+          "Clean Design",
+          "Secure System"
+        ].map((f, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.2 }}
+            className="p-6"
+          >
+            <h3 className="text-xl font-semibold mb-2">{f}</h3>
+            <p className="text-gray-500">
+              Designed with modern technology to deliver {f.toLowerCase()} experience.
+            </p>
+          </motion.div>
+        ))}
+      </section>
+
+      {/* STRIPE STYLE SECTION */}
+      <section className="bg-gray-50 py-24 text-center">
+        <h2 className="text-4xl font-semibold mb-4">Built for developers</h2>
+        <p className="text-gray-500 max-w-xl mx-auto mb-10">
+          Integrate, customize, and scale your workflow with ease using MOVA platform.
+        </p>
+
+        <div className="flex justify-center gap-6">
+          <button className="bg-black text-white px-6 py-3 rounded-xl">Start Now</button>
+          <button className="border px-6 py-3 rounded-xl">Documentation</button>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="text-center py-24">
+        <h2 className="text-4xl font-semibold mb-4">Start building today</h2>
+        <p className="text-gray-500 mb-6">Join thousands using MOVA</p>
+        <button className="bg-black text-white px-10 py-4 rounded-2xl">
+          Get Started
+        </button>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="text-center py-8 text-gray-400 text-sm">
+        © {new Date().getFullYear()} MOVA Inc. All rights reserved.
+      </footer>
+    </div>
+  );
+}
